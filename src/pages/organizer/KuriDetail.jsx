@@ -73,7 +73,7 @@ export default function KuriDetail() {
           <PaymentsTab kuri={kuri} members={accepted} payments={payments} roundIndex={roundIndex} onChange={refresh} />
         )}
         {tab === 'Pick recipient' && (
-          <PickRecipientTab kuri={kuri} members={accepted} roundIndex={roundIndex} onChange={refresh} />
+          <PickRecipientTab kuri={kuri} members={accepted} recipients={recipients} roundIndex={roundIndex} onChange={refresh} />
         )}
         {tab === 'Past recipients' && (
           <PastRecipientsTab kuri={kuri} recipients={recipients} members={members} />
@@ -111,8 +111,12 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
     if (!supabase) return
     setSaving(true)
     setSaved(false)
-    await supabase.from('kuris').update({ name, due_day: dueDay }).eq('id', kuri.id)
+    const { error } = await supabase.from('kuris').update({ name, due_day: dueDay }).eq('id', kuri.id)
     setSaving(false)
+    if (error) {
+      window.alert(`Couldn't save changes: ${error.message}`)
+      return
+    }
     setSaved(true)
     onChange()
   }
@@ -120,7 +124,12 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
   async function deleteKuri() {
     if (!supabase) return
     setDeleting(true)
-    await supabase.from('kuris').delete().eq('id', kuri.id)
+    const { error } = await supabase.from('kuris').delete().eq('id', kuri.id)
+    if (error) {
+      setDeleting(false)
+      window.alert(`Couldn't delete this Kuri: ${error.message}`)
+      return
+    }
     navigate('/organizer')
   }
 
@@ -484,7 +493,8 @@ function PaymentsTab({ kuri, members, payments, roundIndex, onChange }) {
       })
       // Fire-and-forget: nothing in the UI waits on the notification landing,
       // so there's no reason to block "Mark paid" on this round-trip.
-      if (!error) {
+      // (skipped for past rounds being back-filled)
+      if (!error && selectedRound >= roundIndex) {
         supabase.from('notifications').insert({
           kuri_id: kuri.id,
           member_id: member.id,
@@ -566,8 +576,18 @@ function PaymentsTab({ kuri, members, payments, roundIndex, onChange }) {
   )
 }
 
-function PickRecipientTab({ kuri, members, roundIndex, onChange }) {
+function PickRecipientTab({ kuri, members, recipients, roundIndex, onChange }) {
   const eligible = useMemo(() => members.filter((m) => !m.has_received), [members])
+  // Rounds up to the current one that don't have a recipient yet — lets the
+  // organizer enter past winners when migrating an already-running Kuri.
+  const openRounds = useMemo(() => {
+    if (roundIndex === null) return []
+    const done = new Set(recipients.map((r) => r.month))
+    return Array.from({ length: roundIndex + 1 }, (_, i) => i).filter((i) => !done.has(i))
+  }, [recipients, roundIndex])
+  const [chosenRound, setChosenRound] = useState(null)
+  const targetRound = openRounds.includes(chosenRound) ? chosenRound : (openRounds[0] ?? null)
+  const isBackdated = targetRound !== null && targetRound < roundIndex
   const [selected, setSelected] = useState(null)
   const [selectionType, setSelectionType] = useState('manual')
   const [reel, setReel] = useState(null)
@@ -575,25 +595,30 @@ function PickRecipientTab({ kuri, members, roundIndex, onChange }) {
   const [confirming, setConfirming] = useState(false)
 
   async function confirm() {
-    if (!supabase || !selected || roundIndex === null) return
+    if (!supabase || !selected || targetRound === null) return
     setConfirming(true)
     const { error } = await supabase.from('recipients').insert({
       kuri_id: kuri.id,
-      month: roundIndex,
+      month: targetRound,
       member_id: selected.id,
       selection_type: selectionType,
     })
+    if (error) window.alert(`Couldn't confirm recipient: ${error.message}`)
     if (!error) {
       // Fire-and-forget: nothing waits on notifications landing.
-      const message = `${selected.name} was picked to receive this month's ${formatCurrency(kuri.total_amount)} payout for "${kuri.name}".`
-      supabase.from('notifications').insert(
-        members.map((m) => ({
-          kuri_id: kuri.id,
-          member_id: m.id,
-          type: 'recipient',
-          message,
-        }))
-      )
+      // Skipped for past rounds being back-filled, so members aren't spammed with old news.
+      if (!isBackdated) {
+        const message = `${selected.name} was picked to receive this month's ${formatCurrency(kuri.total_amount)} payout for "${kuri.name}".`
+        supabase.from('notifications').insert(
+          members.map((m) => ({
+            kuri_id: kuri.id,
+            member_id: m.id,
+            type: 'recipient',
+            message,
+          }))
+        )
+      }
+      setSelected(null)
 
       // These two are independent of each other, so run them together instead
       // of one after the other.
@@ -669,8 +694,41 @@ function PickRecipientTab({ kuri, members, roundIndex, onChange }) {
     )
   }
 
+  if (targetRound === null) {
+    return (
+      <Card className="text-center py-8">
+        <Icon name="check_circle" className="text-3xl text-secondary mb-2" />
+        <p className="font-body-md text-body-md text-on-surface-variant">
+          A recipient has been recorded for every round so far.
+        </p>
+      </Card>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-4">
+      {openRounds.length > 1 && (
+        <Card>
+          <h3 className="font-headline-md text-headline-md text-primary mb-2">Which round?</h3>
+          <div className="flex gap-2 flex-wrap">
+            {openRounds.map((r) => (
+              <button
+                key={r}
+                type="button"
+                disabled={spinning}
+                onClick={() => { setChosenRound(r); setSelected(null) }}
+                className={`px-3 py-2 rounded-full font-label-md text-label-md font-semibold ${
+                  r === targetRound
+                    ? 'bg-primary-container text-on-primary'
+                    : 'bg-surface-container-high text-on-surface-variant'
+                }`}
+              >
+                {roundLabel(kuri, r)}
+              </button>
+            ))}
+          </div>
+        </Card>
+      )}
       <Card className="flex flex-col items-center py-6">
         <RecipientReel
           items={reel?.items ?? eligible}
@@ -720,7 +778,11 @@ function PickRecipientTab({ kuri, members, roundIndex, onChange }) {
 
       <div className="flex flex-col gap-3">
         <Button disabled={!selected || confirming || spinning} onClick={confirm}>
-          {confirming ? 'Confirming…' : selected ? `Confirm ${selected.name} as recipient` : 'Confirm recipient'}
+          {confirming
+            ? 'Confirming…'
+            : selected
+            ? `Confirm ${selected.name} for ${roundLabel(kuri, targetRound)}`
+            : 'Confirm recipient'}
         </Button>
         <p className="font-label-md text-label-md text-on-surface-variant text-center">
           Confirming is permanent — it locks this month's recipient for everyone.

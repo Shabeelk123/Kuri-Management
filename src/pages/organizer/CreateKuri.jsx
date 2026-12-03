@@ -8,10 +8,12 @@ import { useAuth } from '../../lib/AuthContext'
 
 const DUE_DAYS = [1, 5, 10, 15, 20, 25]
 
-function nextMonthOptions(count = 6) {
+// Months from `past` months ago to `future` months ahead, so groups that
+// already started can be entered with their history.
+function startMonthOptions(past = 36, future = 6) {
   const options = []
   const now = new Date()
-  for (let i = 0; i < count; i++) {
+  for (let i = -past; i <= future; i++) {
     const d = new Date(now.getFullYear(), now.getMonth() + i, 1)
     const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`
     const label = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
@@ -23,13 +25,14 @@ function nextMonthOptions(count = 6) {
 export default function CreateKuri() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const monthOptions = nextMonthOptions()
+  const monthOptions = startMonthOptions()
+  const thisMonth = monthOptions[36].value // 36 = default `past` offset, i.e. the current month
 
   const [scheduleType, setScheduleType] = useState('monthly') // 'monthly' | 'occasion'
   const [name, setName] = useState('')
   const [totalAmount, setTotalAmount] = useState(50000)
   const [numMembers, setNumMembers] = useState(10)
-  const [startDate, setStartDate] = useState(monthOptions[0].value)
+  const [startDate, setStartDate] = useState(thisMonth)
   const [dueDay, setDueDay] = useState(10)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
@@ -67,11 +70,15 @@ export default function CreateKuri() {
       .select()
       .single()
 
-    setSubmitting(false)
     if (insertError) {
+      setSubmitting(false)
       setError(insertError.message)
       return
     }
+
+    // The organizer is added as a member by a database trigger
+    // (supabase/migrations/20261203000100_organizer_auto_member_trigger.sql).
+    setSubmitting(false)
     navigate(`/organizer/kuri/${data.id}`)
   }
 
@@ -238,7 +245,7 @@ export default function CreateKuri() {
                 <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2">
                   <label className="font-label-lg text-label-lg text-primary flex items-center justify-between" htmlFor="startMonthPicker">
                     <span>Start Month &amp; Year</span>
-                    <span className="font-label-md text-label-md text-outline">First collection</span>
+                    <span className="font-label-md text-label-md text-outline">Past months allowed</span>
                   </label>
                   <div className="relative flex items-center">
                     <Icon name="calendar_month" className="absolute left-3.5 text-outline text-[20px] pointer-events-none" />

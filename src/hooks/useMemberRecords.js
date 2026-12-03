@@ -24,14 +24,7 @@ export function useMemberRecords(user) {
     null
 
   useEffect(() => {
-    // ── DEBUG (remove after fix) ─────────────────────────────
-    console.log('[useMemberRecords] user:', user)
-    console.log('[useMemberRecords] user_metadata:', user?.user_metadata)
-    console.log('[useMemberRecords] phone resolved to:', phone)
-    // ────────────────────────────────────────────────────────
-
     if (!phone || !supabase) {
-      console.warn('[useMemberRecords] skipping query — phone is', phone)
       setRecords([])
       setLoading(false)
       return
@@ -41,7 +34,6 @@ export function useMemberRecords(user) {
       .select('*, kuris(*)')
       .eq('phone', phone)
       .then(({ data, error }) => {
-        console.log('[useMemberRecords] query result — data:', data, 'error:', error)
         if (error) {
           console.error('[useMemberRecords] query failed:', error.message)
         }
