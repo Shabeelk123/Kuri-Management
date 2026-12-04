@@ -19,11 +19,11 @@ export default function TopBar({ title, subtitle, showBack = false, rightSlot })
             </button>
           )}
           <div className="flex flex-col min-w-0">
-            <span className="font-headline-md text-headline-md text-primary leading-none truncate">
+            <span className="font-headline-md text-headline-md text-primary leading-6 truncate">
               {title}
             </span>
             {subtitle && (
-              <span className="font-label-md text-label-md text-on-surface-variant font-medium truncate">
+              <span className="font-label-md text-label-md text-on-surface-variant font-medium leading-4 truncate">
                 {subtitle}
               </span>
             )}

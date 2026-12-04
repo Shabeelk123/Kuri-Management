@@ -202,7 +202,7 @@ export default function CreateKuri() {
                   <Icon name="remove" className="text-2xl" />
                 </button>
                 <div className="flex flex-col items-center justify-center px-4">
-                  <span className="font-headline-md text-headline-md text-primary font-extrabold leading-none">
+                  <span className="font-headline-md text-headline-md text-primary font-extrabold">
                     {numMembers}
                   </span>
                   <span className="font-label-md text-label-md text-on-surface-variant">

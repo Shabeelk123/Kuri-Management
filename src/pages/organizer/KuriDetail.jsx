@@ -48,7 +48,7 @@ export default function KuriDetail() {
     <>
       <TopBar title={kuri.name} subtitle={subtitle} showBack />
       <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-margin px-margin">
+        <div className="flex gap-2 overflow-x-auto py-1 mb-3 -mx-margin px-margin">
           {TABS.map((t) => (
             <button
               key={t}
