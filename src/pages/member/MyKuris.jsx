@@ -20,8 +20,8 @@ export default function MyKuris() {
 
   return (
     <>
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
-        <div className="flex flex-col w-full gap-4 pt-1">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-page-safe pb-28 px-margin bg-surface min-h-screen">
+        <div className="flex flex-col w-full gap-4">
           <section
             aria-label="Summary"
             className="rounded-2xl bg-gradient-to-br from-primary-container to-tertiary p-5 text-on-primary shadow-brand"

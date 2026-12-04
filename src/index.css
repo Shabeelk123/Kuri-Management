@@ -69,6 +69,10 @@
 }
 /* For content below the fixed TopBar (h-16 = 4rem content height + its own pt-safe),
    plus 8px of breathing room so content doesn't sit flush against the header. */
+/* For screens with no TopBar: clears the notch/status bar, plus 20px. */
+.pt-page-safe {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+}
 .pt-header-safe {
   padding-top: calc(env(safe-area-inset-top, 0px) + 4rem + 8px);
 }
