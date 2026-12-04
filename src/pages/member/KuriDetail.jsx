@@ -15,6 +15,7 @@ export default function KuriDetail() {
   const [member, setMember] = useState(null)
   const [payments, setPayments] = useState([])
   const [recipients, setRecipients] = useState([])
+  const [groupMembers, setGroupMembers] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -40,6 +41,14 @@ export default function KuriDetail() {
             .eq('kuri_id', data.kuri_id)
             .order('month')
             .then(({ data: r }) => setRecipients(r ?? []))
+          // Name + status only — phone numbers stay private to the organizer.
+          supabase
+            .from('members')
+            .select('id, name, status, has_received')
+            .eq('kuri_id', data.kuri_id)
+            .eq('status', 'accepted')
+            .order('invited_at')
+            .then(({ data: m }) => setGroupMembers(m ?? []))
         }
         setLoading(false)
       })
@@ -178,6 +187,42 @@ export default function KuriDetail() {
                       {i < payments.length - 1 && <div className="h-px bg-surface-container mx-2" />}
                     </div>
                   ))}
+              </div>
+            )}
+          </Card>
+
+          <Card>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <Icon name="groups" className="text-primary text-xl" />
+                <h3 className="font-headline-md text-headline-md text-primary">Members</h3>
+              </div>
+              <span className="font-label-md text-label-md text-on-surface-variant">
+                {groupMembers.length} joined
+              </span>
+            </div>
+            {groupMembers.length === 0 ? (
+              <p className="font-body-md text-body-md text-on-surface-variant">No members yet.</p>
+            ) : (
+              <div className="flex flex-col">
+                {groupMembers.map((m, i) => (
+                  <div key={m.id}>
+                    <div className="py-3 flex items-center justify-between gap-2">
+                      <span className="font-body-lg text-body-lg text-on-surface truncate">
+                        {m.name}
+                        {m.id === memberId && (
+                          <span className="font-label-md text-label-md text-secondary ml-2">(You)</span>
+                        )}
+                      </span>
+                      {m.has_received && (
+                        <span className="font-label-md text-label-md text-on-surface-variant shrink-0">
+                          Received
+                        </span>
+                      )}
+                    </div>
+                    {i < groupMembers.length - 1 && <div className="h-px bg-surface-container mx-2" />}
+                  </div>
+                ))}
               </div>
             )}
           </Card>
