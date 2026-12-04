@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Icon from '../../components/Icon'
 import TopBar from '../../components/TopBar'
 import BottomNav from '../../components/BottomNav'
+import { SkeletonList } from '../../components/Skeleton'
 import { useMemberRecords } from '../../hooks/useMemberRecords'
 import { useAuth } from '../../lib/AuthContext'
 import { supabase } from '../../lib/supabase'
@@ -46,19 +47,22 @@ export default function Updates() {
         <div className="flex flex-col w-full space-y-space-md pt-1">
           <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">Updates</h1>
 
-          {loading && (
-            <p className="font-body-md text-body-md text-on-surface-variant px-1">Loading…</p>
-          )}
+          {loading && <SkeletonList count={4} />}
 
           {!loading && notifications.length === 0 && (
-            <div className="rounded-xl bg-surface-container-lowest p-6 shadow-sm text-center">
-              <Icon name="notifications" className="text-3xl text-outline mb-2" />
-              <p className="font-body-md text-body-md text-on-surface-variant">Nothing new yet.</p>
+            <div className="rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant p-8 text-center flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full bg-primary-fixed text-primary-container flex items-center justify-center">
+                <Icon name="notifications" className="text-3xl" filled />
+              </div>
+              <h2 className="font-headline-md text-headline-md text-primary">Nothing new yet</h2>
+              <p className="font-body-md text-body-md text-on-surface-variant">
+                Payments, rounds and payouts will show up here.
+              </p>
             </div>
           )}
 
           {notifications.length > 0 && (
-            <div className="rounded-xl bg-surface-container-lowest p-2 shadow-sm">
+            <div className="rounded-xl bg-surface-container-lowest border border-outline-variant/40 p-2 shadow-sm">
               {notifications.map((n, i) => (
                 <div key={n.id}>
                   <div className="py-3 px-2 flex items-start gap-3">

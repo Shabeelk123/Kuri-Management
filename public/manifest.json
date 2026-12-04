@@ -4,8 +4,8 @@
   "description": "Manage rotating monthly savings groups with family and friends.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F1ECDF",
-  "theme_color": "#1F3A2E",
+  "background_color": "#F5F6FA",
+  "theme_color": "#4F46E5",
   "icons": [
     {
       "src": "/pwa-192.png",

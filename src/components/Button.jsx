@@ -1,10 +1,10 @@
 const VARIANTS = {
   primary:
-    'bg-primary-container text-on-primary shadow-sm active:scale-[0.985]',
+    'bg-primary-container text-on-primary shadow-brand hover:brightness-110 active:scale-[0.98]',
   secondary:
-    'bg-surface-container-high text-on-surface border border-surface-dim active:scale-[0.985]',
-  ghost: 'bg-transparent text-outline active:text-primary-container',
-  danger: 'bg-error text-on-error shadow-sm active:scale-[0.985]',
+    'bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-[0.98]',
+  ghost: 'bg-transparent text-on-surface-variant hover:text-primary-container active:scale-[0.98]',
+  danger: 'bg-error text-on-error shadow-sm hover:brightness-110 active:scale-[0.98]',
 }
 
 const SIZES = {
@@ -22,7 +22,7 @@ export default function Button({
 }) {
   return (
     <button
-      className={`w-full flex items-center justify-center gap-2 font-label-lg text-label-lg font-bold transition-transform disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`w-full flex items-center justify-center gap-2 font-label-lg text-label-lg font-bold transition-all duration-150 disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     >
       {icon}

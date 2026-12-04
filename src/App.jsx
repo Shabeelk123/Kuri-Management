@@ -20,8 +20,12 @@ const MemberProfile = lazy(() => import('./pages/member/Profile'))
 
 function RouteFallback() {
   return (
-    <main className="flex-1 flex items-center justify-center w-full min-h-screen bg-surface">
-      <p className="font-body-md text-body-md text-on-surface-variant">Loading…</p>
+    <main
+      role="status"
+      aria-label="Loading"
+      className="flex-1 flex items-center justify-center w-full min-h-screen bg-surface"
+    >
+      <div className="w-9 h-9 rounded-full border-[3px] border-primary-fixed border-t-primary-container animate-spin" />
     </main>
   )
 }

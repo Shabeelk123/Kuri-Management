@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom'
 import Icon from '../../components/Icon'
 import TopBar from '../../components/TopBar'
 import BottomNav from '../../components/BottomNav'
+import KuriCard from '../../components/KuriCard'
+import { SkeletonList } from '../../components/Skeleton'
 import { useMemberRecords } from '../../hooks/useMemberRecords'
 import { useAuth } from '../../lib/AuthContext'
 import { currentRoundIndex } from '../../lib/dates'
@@ -11,115 +13,84 @@ export default function MyKuris() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const { records, loading } = useMemberRecords(user)
-  const accepted = records.filter((r) => r.status === 'accepted')
+  const accepted = records.filter((r) => r.status === 'accepted' && r.kuris)
+  const monthlyTotal = accepted
+    .filter((r) => r.kuris.status !== 'completed')
+    .reduce((sum, r) => sum + Number(r.kuris.monthly_installment), 0)
 
   return (
     <>
-      <TopBar title="Kuri Ledger" subtitle="Member Kuris" />
+      <TopBar title="Kuri Ledger" subtitle="Member" />
       <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
-        <div className="flex flex-col w-full space-y-space-md">
-          <div className="flex items-end justify-between pt-1">
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1 text-secondary">
-                <Icon name="spa" className="text-[18px]" />
-                <span className="font-label-caps text-label-caps tracking-wider uppercase">
-                  Member Ledger
-                </span>
-              </div>
-              <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">
-                Your Kuris
-              </h1>
+        <div className="flex flex-col w-full gap-4 pt-1">
+          <section
+            aria-label="Summary"
+            className="rounded-2xl bg-gradient-to-br from-primary-container to-tertiary p-5 text-on-primary shadow-brand"
+          >
+            <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-primary-container">
+              Your share per round
+            </span>
+            <div className="font-numeric-hero text-numeric-hero mt-1">{formatCurrency(monthlyTotal)}</div>
+            <div className="mt-3 flex items-center gap-2 text-on-primary-container">
+              <Icon name="groups" className="text-[18px]" />
+              <span className="font-label-md text-label-md">
+                Across {accepted.length} {accepted.length === 1 ? 'Kuri' : 'Kuris'}
+              </span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-md font-label-md shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-tertiary-container" />
-              <span>{accepted.length} Active {accepted.length === 1 ? 'Kuri' : 'Kuris'}</span>
-            </div>
-          </div>
+          </section>
 
-          <div className="flex items-center justify-between px-1 pt-1">
-            <div className="flex items-center gap-1.5">
-              <Icon name="groups" className="text-[18px] text-primary" />
-              <h2 className="font-headline-md text-headline-md text-on-surface">Your Savings Circles</h2>
-            </div>
-          </div>
+          <h1 className="font-headline-lg text-headline-lg text-primary">Your Kuris</h1>
 
-          {loading && (
-            <p className="font-body-md text-body-md text-on-surface-variant px-1">Loading…</p>
-          )}
+          {loading && <SkeletonList count={2} />}
 
           {!loading && accepted.length === 0 && (
-            <div className="rounded-xl bg-surface-container-lowest p-6 shadow-sm text-center">
-              <Icon name="savings" className="text-3xl text-outline mb-2" />
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                You haven't joined any Kuris yet. Accept an invitation to get started.
+            <div className="rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant p-8 text-center flex flex-col items-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-primary-fixed text-primary-container flex items-center justify-center">
+                <Icon name="mark_email_unread" className="text-3xl" filled />
+              </div>
+              <h2 className="font-headline-md text-headline-md text-primary">No Kuris yet</h2>
+              <p className="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                When an organizer invites you, it will show up under Invites. Accept it to join.
               </p>
+              <button
+                type="button"
+                onClick={() => navigate('/member/invitations')}
+                className="h-11 px-5 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-brand"
+              >
+                View invites
+              </button>
             </div>
           )}
 
           {accepted.map((record) => {
             const kuri = record.kuris
-            if (!kuri) return null
             const roundIndex = currentRoundIndex(kuri)
-            const percentDone = roundIndex === null ? 0 : Math.round(((roundIndex + 1) / kuri.num_months) * 100)
+            const completed = kuri.status === 'completed'
+            const percent = completed
+              ? 100
+              : roundIndex === null
+              ? 0
+              : Math.round(((roundIndex + 1) / kuri.num_months) * 100)
 
             return (
-              <div
+              <KuriCard
                 key={record.id}
-                className="rounded-xl bg-surface-container-lowest p-space-md shadow-md relative overflow-hidden"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-headline-md text-headline-md text-on-surface leading-snug">
-                      {kuri.name}
-                    </h3>
-                    <p className="font-label-md text-label-md text-on-surface-variant">
-                      {roundIndex === null
-                        ? 'No round open yet'
-                        : `Round ${roundIndex + 1} of ${kuri.num_months} • Active Circle`}
-                    </p>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps shrink-0">
-                    {percentDone}% Done
-                  </span>
-                </div>
-
-                <div className="mt-3 space-y-2">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
-                    <div className="flex items-center gap-2 text-on-surface-variant">
-                      <Icon name="payments" className="text-[18px]" />
-                      <span className="font-label-md text-label-md">
-                        {kuri.schedule_type === 'occasion' ? 'Round Pot' : 'Monthly Pot'}
-                      </span>
-                    </div>
-                    <span className="font-label-lg text-label-lg text-on-surface font-bold">
-                      {formatCurrency(kuri.total_amount)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
-                    <div className="flex items-center gap-2 text-on-surface-variant">
-                      <Icon name="account_balance_wallet" className="text-[18px]" />
-                      <span className="font-label-md text-label-md">
-                        {kuri.schedule_type === 'occasion' ? 'Your Share Per Round' : 'Your Monthly Share'}
-                      </span>
-                    </div>
-                    <span className="font-label-lg text-label-lg text-on-surface font-bold">
-                      {formatCurrency(kuri.monthly_installment)}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => navigate(`/member/kuri/${record.id}`)}
-                  className="mt-3.5 w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-colors group"
-                  type="button"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Icon name="history_edu" className="text-[18px]" />
-                    View Group Details &amp; Past Payments
-                  </span>
-                  <Icon name="arrow_forward" className="text-[18px] group-hover:translate-x-0.5 transition-transform" />
-                </button>
-              </div>
+                name={kuri.name}
+                roundText={
+                  completed
+                    ? 'All rounds finished'
+                    : roundIndex === null
+                    ? 'No round open yet'
+                    : `Round ${roundIndex + 1} of ${kuri.num_months}`
+                }
+                completed={completed}
+                potLabel={kuri.schedule_type === 'occasion' ? 'Pot per round' : 'Monthly pot'}
+                pot={kuri.total_amount}
+                shareLabel="Your share"
+                share={kuri.monthly_installment}
+                percent={percent}
+                onClick={() => navigate(`/member/kuri/${record.id}`)}
+              />
             )
           })}
         </div>

@@ -5,17 +5,17 @@ export default function TopBar({ title, subtitle, showBack = false, rightSlot })
   const navigate = useNavigate()
 
   return (
-    <header className="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <header className="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/40">
       <div className="h-16 max-w-xl mx-auto px-margin flex items-center justify-between gap-space-sm">
         <div className="flex items-center gap-space-sm min-w-0">
           {showBack && (
             <button
               aria-label="Go back"
               onClick={() => navigate(-1)}
-              className="w-12 h-12 -ml-2 rounded-full flex items-center justify-center text-primary active:bg-surface-container-high transition-colors shrink-0"
+              className="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-primary hover:bg-surface-container active:bg-surface-container-high transition-colors shrink-0"
               type="button"
             >
-              <Icon name="arrow_back_ios_new" className="text-2xl" />
+              <Icon name="arrow_back" className="text-2xl" />
             </button>
           )}
           <div className="flex flex-col min-w-0">
@@ -29,6 +29,7 @@ export default function TopBar({ title, subtitle, showBack = false, rightSlot })
             )}
           </div>
         </div>
+        {rightSlot}
       </div>
     </header>
   )
