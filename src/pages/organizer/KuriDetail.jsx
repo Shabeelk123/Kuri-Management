@@ -24,8 +24,8 @@ export default function KuriDetail() {
     return (
       <>
         <TopBar title="Kuri" showBack />
-        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin min-h-screen">
-          <p className="font-body-md text-body-md text-on-surface-variant">Loading…</p>
+        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-4 pb-28 px-margin">
+          <p className="font-body-md text-body-md text-on-surface-variant">LoadingÃ¢â‚¬Â¦</p>
         </main>
         <OrganizerBottomNav />
       </>
@@ -47,7 +47,7 @@ export default function KuriDetail() {
   return (
     <>
       <TopBar title={kuri.name} subtitle={subtitle} showBack />
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex gap-2 overflow-x-auto py-1 mb-3 -mx-margin px-margin">
           {TABS.map((t) => (
             <button
@@ -145,7 +145,7 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
           kuri_id: kuri.id,
           member_id: m.id,
           type: 'payment_due',
-          message: `A payment is now due for "${kuri.name}" — ${formatCurrency(kuri.monthly_installment)} for Round ${nextRound + 1}.`,
+          message: `A payment is now due for "${kuri.name}" Ã¢â‚¬â€ ${formatCurrency(kuri.monthly_installment)} for Round ${nextRound + 1}.`,
         }))
       )
     }
@@ -163,7 +163,7 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
           </div>
           {noRoundOpen ? (
             <p className="font-body-md text-body-md text-on-surface-variant mb-3">
-              No round is open yet — members won't be asked to pay anything until you open one.
+              No round is open yet Ã¢â‚¬â€ members won't be asked to pay anything until you open one.
             </p>
           ) : (
             <p className="font-body-md text-body-md text-on-surface-variant mb-3">
@@ -172,7 +172,7 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
           )}
           {(noRoundOpen || roundIndex + 1 < kuri.num_months) && (
             <Button size="md" disabled={opening} onClick={openRound} icon={<Icon name="campaign" className="text-[18px]" />}>
-              {opening ? 'Opening…' : `Open Round ${(roundIndex === null ? 0 : roundIndex + 1) + 1}`}
+              {opening ? 'OpeningÃ¢â‚¬Â¦' : `Open Round ${(roundIndex === null ? 0 : roundIndex + 1) + 1}`}
             </Button>
           )}
         </Card>
@@ -262,7 +262,7 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
             </select>
           </div>
           <Button type="submit" size="md" variant="secondary" disabled={saving}>
-            {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save changes'}
+            {saving ? 'SavingÃ¢â‚¬Â¦' : saved ? 'Saved Ã¢Å“â€œ' : 'Save changes'}
           </Button>
         </form>
 
@@ -292,7 +292,7 @@ function OverviewTab({ kuri, members, payments, roundIndex, onChange }) {
                   disabled={deleting}
                   onClick={deleteKuri}
                 >
-                  {deleting ? 'Deleting…' : 'Yes, delete'}
+                  {deleting ? 'DeletingÃ¢â‚¬Â¦' : 'Yes, delete'}
                 </Button>
               </div>
             </div>
@@ -347,7 +347,7 @@ function MembersTab({ kuri, members, onChange }) {
       kuri_id: kuri.id,
       member_id: newMember.id,
       type: 'invited',
-      message: `You've been invited to join "${kuri.name}" — ${formatCurrency(kuri.monthly_installment)}/month for ${kuri.num_months} months.`,
+      message: `You've been invited to join "${kuri.name}" Ã¢â‚¬â€ ${formatCurrency(kuri.monthly_installment)}/month for ${kuri.num_months} months.`,
     })
     setName('')
     setPhone('')
@@ -367,7 +367,7 @@ function MembersTab({ kuri, members, onChange }) {
     if (error) {
       window.alert(
         member.has_received
-          ? "Can't remove this member — they've already received a payout, which is part of the Kuri's permanent history."
+          ? "Can't remove this member Ã¢â‚¬â€ they've already received a payout, which is part of the Kuri's permanent history."
           : error.message
       )
       return
@@ -405,7 +405,7 @@ function MembersTab({ kuri, members, onChange }) {
           {addError && <p className="font-label-md text-label-md text-error">{addError}</p>}
 
           <Button type="submit" size="md" disabled={adding} icon={<Icon name="person_add" className="text-[18px]" />}>
-            {adding ? 'Adding…' : 'Invite Member'}
+            {adding ? 'AddingÃ¢â‚¬Â¦' : 'Invite Member'}
           </Button>
         </form>
       </Card>
@@ -437,7 +437,7 @@ function MembersTab({ kuri, members, onChange }) {
                         disabled={removingId === m.id}
                         className="h-8 px-2.5 rounded-lg bg-error text-on-error font-label-md text-label-md font-bold"
                       >
-                        {removingId === m.id ? '…' : 'Confirm'}
+                        {removingId === m.id ? 'Ã¢â‚¬Â¦' : 'Confirm'}
                       </button>
                       <button
                         type="button"
@@ -512,7 +512,7 @@ function PaymentsTab({ kuri, members, payments, roundIndex, onChange }) {
       <Card className="text-center py-8">
         <Icon name="celebration" className="text-3xl text-outline mb-2" />
         <p className="font-body-md text-body-md text-on-surface-variant">
-          No round is open yet — open one from the Overview tab to start collecting payments.
+          No round is open yet Ã¢â‚¬â€ open one from the Overview tab to start collecting payments.
         </p>
       </Card>
     )
@@ -578,7 +578,7 @@ function PaymentsTab({ kuri, members, payments, roundIndex, onChange }) {
 
 function PickRecipientTab({ kuri, members, recipients, roundIndex, onChange }) {
   const eligible = useMemo(() => members.filter((m) => !m.has_received), [members])
-  // Rounds up to the current one that don't have a recipient yet — lets the
+  // Rounds up to the current one that don't have a recipient yet Ã¢â‚¬â€ lets the
   // organizer enter past winners when migrating an already-running Kuri.
   const openRounds = useMemo(() => {
     if (roundIndex === null) return []
@@ -666,7 +666,7 @@ function PickRecipientTab({ kuri, members, recipients, roundIndex, onChange }) {
       <Card className="text-center py-8">
         <Icon name="groups" className="text-3xl text-outline mb-2" />
         <p className="font-body-md text-body-md text-on-surface-variant">
-          No accepted members yet — invite people from the Members tab first.
+          No accepted members yet Ã¢â‚¬â€ invite people from the Members tab first.
         </p>
       </Card>
     )
@@ -743,11 +743,11 @@ function PickRecipientTab({ kuri, members, recipients, roundIndex, onChange }) {
           onClick={spin}
           icon={<Icon name="casino" className="text-[18px]" />}
         >
-          {spinning ? 'Drawing…' : 'Pick for me'}
+          {spinning ? 'DrawingÃ¢â‚¬Â¦' : 'Pick for me'}
         </Button>
         {selected && selectionType === 'auto' && !spinning && (
           <p className="font-body-lg text-body-lg font-bold text-primary mt-3">
-            🎉 {selected.name} was picked!
+            Ã°Å¸Å½â€° {selected.name} was picked!
           </p>
         )}
       </Card>
@@ -779,13 +779,13 @@ function PickRecipientTab({ kuri, members, recipients, roundIndex, onChange }) {
       <div className="flex flex-col gap-3">
         <Button disabled={!selected || confirming || spinning} onClick={confirm}>
           {confirming
-            ? 'Confirming…'
+            ? 'ConfirmingÃ¢â‚¬Â¦'
             : selected
             ? `Confirm ${selected.name} for ${roundLabel(kuri, targetRound)}`
             : 'Confirm recipient'}
         </Button>
         <p className="font-label-md text-label-md text-on-surface-variant text-center">
-          Confirming is permanent — it locks this month's recipient for everyone.
+          Confirming is permanent Ã¢â‚¬â€ it locks this month's recipient for everyone.
         </p>
       </div>
     </div>

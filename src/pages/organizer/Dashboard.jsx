@@ -32,7 +32,8 @@ export default function Dashboard() {
 
   return (
     <>
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-page-safe pb-28 px-margin bg-surface min-h-screen">
+      <TopBar title="Kuri Ledger" subtitle="Organizer" />
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex flex-col w-full gap-4">
           {/* Summary hero */}
           <section
@@ -47,7 +48,7 @@ export default function Dashboard() {
               <Icon name="groups" className="text-[18px]" />
               <span className="font-label-md text-label-md">
                 {active.length} active {active.length === 1 ? 'Kuri' : 'Kuris'}
-                {kuris.length > active.length && ` · ${kuris.length - active.length} completed`}
+                {kuris.length > active.length && ` Â· ${kuris.length - active.length} completed`}
               </span>
             </div>
           </section>

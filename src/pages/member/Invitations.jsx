@@ -36,7 +36,7 @@ export default function Invitations() {
   return (
     <>
       <TopBar title="Kuri Ledger" subtitle="Invites" />
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex flex-col w-full gap-4 pt-1">
           <h1 className="font-headline-lg text-headline-lg text-primary">Invites</h1>
 
@@ -92,7 +92,7 @@ export default function Invitations() {
                     Decline
                   </Button>
                   <Button size="md" disabled={busy} onClick={() => respond(record.id, 'accepted')}>
-                    {busy ? 'Saving…' : 'Accept'}
+                    {busy ? 'SavingÃ¢â‚¬Â¦' : 'Accept'}
                   </Button>
                 </div>
               </Card>

@@ -42,7 +42,7 @@ export default function CreateKuri() {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!supabase) {
-      setError('Supabase is not configured yet — see docs/01-SETUP.md.')
+      setError('Supabase is not configured yet Ã¢â‚¬â€ see docs/01-SETUP.md.')
       return
     }
     if (!user?.id) {
@@ -62,7 +62,7 @@ export default function CreateKuri() {
         num_months: numMembers,
         schedule_type: scheduleType,
         // start_date/due_day are unused for occasion-based Kuris (rounds are
-        // opened manually), but the columns are NOT NULL — fill with today
+        // opened manually), but the columns are NOT NULL Ã¢â‚¬â€ fill with today
         // as an inert placeholder.
         start_date: scheduleType === 'monthly' ? startDate : new Date().toISOString().slice(0, 10),
         due_day: scheduleType === 'monthly' ? dueDay : 1,
@@ -85,7 +85,7 @@ export default function CreateKuri() {
   return (
     <>
       <TopBar title="Start New Kuri" showBack />
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-8 px-margin bg-surface min-h-screen">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-8 px-margin bg-surface">
         <div className="flex flex-col w-full pb-8">
           <div className="pt-2 pb-5 flex flex-col gap-1">
             <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
@@ -133,8 +133,8 @@ export default function CreateKuri() {
               </div>
               <p className="font-label-md text-label-md text-on-surface-variant">
                 {scheduleType === 'monthly'
-                  ? 'A fixed monthly cycle — everyone pays on the same day each month.'
-                  : "For groups without a fixed schedule (e.g. wedding funds). You'll manually open each round when it's time to collect — nothing is due until then."}
+                  ? 'A fixed monthly cycle Ã¢â‚¬â€ everyone pays on the same day each month.'
+                  : "For groups without a fixed schedule (e.g. wedding funds). You'll manually open each round when it's time to collect Ã¢â‚¬â€ nothing is due until then."}
               </p>
             </div>
 
@@ -165,7 +165,7 @@ export default function CreateKuri() {
               </label>
               <div className="relative flex items-center">
                 <span className="absolute left-4 font-headline-md text-headline-md text-primary font-extrabold select-none">
-                  ₹
+                  Ã¢â€šÂ¹
                 </span>
                 <input
                   className="w-full h-14 pl-10 pr-4 bg-surface-container-low text-primary font-numeric-hero-mobile text-numeric-hero-mobile font-extrabold rounded-lg focus:outline-none focus:bg-surface-container-lowest transition-colors"
@@ -230,11 +230,11 @@ export default function CreateKuri() {
                     Live Calculation
                   </span>
                   <p className="font-numeric-sub text-numeric-sub text-primary font-bold leading-tight">
-                    Each person pays ₹{perPerson.toLocaleString('en-IN')}{' '}
+                    Each person pays Ã¢â€šÂ¹{perPerson.toLocaleString('en-IN')}{' '}
                     {scheduleType === 'monthly' ? 'every month' : 'each round'}
                   </p>
                   <p className="font-label-md text-label-md text-on-surface-variant">
-                    Calculated automatically: Total ₹{totalAmount.toLocaleString('en-IN')} ÷ {numMembers} members
+                    Calculated automatically: Total Ã¢â€šÂ¹{totalAmount.toLocaleString('en-IN')} ÃƒÂ· {numMembers} members
                   </p>
                 </div>
               </div>
@@ -295,7 +295,7 @@ export default function CreateKuri() {
 
             <div className="flex flex-col gap-3 pt-3 pb-4">
               <Button type="submit" disabled={submitting} icon={<Icon name="person_add" className="text-[20px]" />}>
-                {submitting ? 'Creating…' : 'Create Kuri & Invite Members'}
+                {submitting ? 'CreatingÃ¢â‚¬Â¦' : 'Create Kuri & Invite Members'}
               </Button>
               <Button variant="ghost" size="md" type="button" onClick={() => navigate(-1)}>
                 Cancel

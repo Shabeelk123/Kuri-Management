@@ -13,7 +13,7 @@ export default function Profile() {
 
   async function handleSignOut() {
     if (!supabase) return
-    // Navigate away from the protected route first — signing out flips `user`
+    // Navigate away from the protected route first Ã¢â‚¬â€ signing out flips `user`
     // to null via AuthContext's listener, and if RequireAuth is still mounted
     // when that happens, it redirects to /member/login and wins the race
     // against navigating to '/' afterward.
@@ -24,7 +24,7 @@ export default function Profile() {
   return (
     <>
       <TopBar title="Profile" />
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex flex-col w-full space-y-4 pt-1">
           <div className="flex flex-col items-center text-center py-4">
             <div className="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-3">
@@ -38,7 +38,7 @@ export default function Profile() {
               <Icon name="mail" className="text-on-surface-variant text-[20px]" />
               <div>
                 <span className="font-label-md text-label-md text-on-surface-variant block">Email</span>
-                <span className="font-body-lg text-body-lg text-on-surface">{user?.email ?? '—'}</span>
+                <span className="font-body-lg text-body-lg text-on-surface">{user?.email ?? 'Ã¢â‚¬â€'}</span>
               </div>
             </div>
           </Card>

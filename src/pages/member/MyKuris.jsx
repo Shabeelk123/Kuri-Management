@@ -20,7 +20,8 @@ export default function MyKuris() {
 
   return (
     <>
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-page-safe pb-28 px-margin bg-surface min-h-screen">
+      <TopBar title="Kuri Ledger" subtitle="Member" />
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex flex-col w-full gap-4">
           <section
             aria-label="Summary"

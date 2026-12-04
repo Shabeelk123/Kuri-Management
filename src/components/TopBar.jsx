@@ -5,7 +5,7 @@ export default function TopBar({ title, subtitle, showBack = false, rightSlot })
   const navigate = useNavigate()
 
   return (
-    <header className="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/40">
+    <header className="sticky top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/40">
       <div className="h-16 max-w-xl mx-auto px-margin flex items-center justify-between gap-space-sm">
         <div className="flex items-center gap-space-sm min-w-0">
           {showBack && (

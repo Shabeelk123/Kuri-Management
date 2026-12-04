@@ -41,7 +41,7 @@ export default function KuriDetail() {
             .eq('kuri_id', data.kuri_id)
             .order('month')
             .then(({ data: r }) => setRecipients(r ?? []))
-          // Name + status only — phone numbers stay private to the organizer.
+          // Name + status only Ã¢â‚¬â€ phone numbers stay private to the organizer.
           supabase
             .from('members')
             .select('id, name, status, has_received')
@@ -58,8 +58,8 @@ export default function KuriDetail() {
     return (
       <>
         <TopBar title="Kuri" showBack />
-        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin min-h-screen">
-          <p className="font-body-md text-body-md text-on-surface-variant">Loading…</p>
+        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-4 pb-28 px-margin">
+          <p className="font-body-md text-body-md text-on-surface-variant">LoadingÃ¢â‚¬Â¦</p>
         </main>
         <BottomNav />
       </>
@@ -72,7 +72,7 @@ export default function KuriDetail() {
     return (
       <>
         <TopBar title="Kuri" showBack />
-        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin min-h-screen">
+        <main className="flex-1 flex flex-col w-full max-w-xl mx-auto pt-4 pb-28 px-margin">
           <p className="font-body-md text-body-md text-on-surface-variant">Kuri not found.</p>
         </main>
         <BottomNav />
@@ -95,13 +95,13 @@ export default function KuriDetail() {
         subtitle={noRoundOpen ? 'No round open yet' : `Round ${roundIndex + 1} of ${kuri.num_months}`}
         showBack
       />
-      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-header-safe pb-28 px-margin bg-surface min-h-screen">
+      <main className="flex-1 flex flex-col relative w-full max-w-xl mx-auto pt-4 pb-28 px-margin bg-surface">
         <div className="flex flex-col w-full space-y-4">
           {noRoundOpen ? (
             <Card className="text-center py-8">
               <Icon name="celebration" className="text-3xl text-outline mb-2" />
               <p className="font-body-md text-body-md text-on-surface-variant">
-                No round is open for this Kuri right now — the organizer will let you know when a
+                No round is open for this Kuri right now Ã¢â‚¬â€ the organizer will let you know when a
                 payment is due.
               </p>
             </Card>
