@@ -100,6 +100,9 @@ export default function Login({ role = 'member' }) {
       setError('Please enter your name.')
       return
     }
+    // The PIN pad is custom buttons, so close the phone keyboard and restore the view.
+    document.activeElement?.blur()
+    window.scrollTo(0, 0)
     setStep('pin')
   }
 
